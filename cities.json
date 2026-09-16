@@ -1,0 +1,512 @@
+{
+  "name": "Lin",
+  "cities": [
+    {
+      "name": "Beijing",
+      "country": "China",
+      "cc": "CN",
+      "lat": 39.9075,
+      "lng": 116.39723,
+      "cat": "lived",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Hong Kong",
+      "country": "China",
+      "cc": "HK",
+      "lat": 22.27832,
+      "lng": 114.17469,
+      "cat": "lived",
+      "desc": "Spent ~5y to obtain my Ph.D. @HKUST",
+      "photo": ""
+    },
+    {
+      "name": "Shantou",
+      "country": "China",
+      "cc": "CN",
+      "lat": 23.36814,
+      "lng": 116.71479,
+      "cat": "lived",
+      "desc": "My sweetest hometown",
+      "photo": ""
+    },
+    {
+      "name": "Chicago",
+      "country": "United States",
+      "cc": "US",
+      "lat": 41.85003,
+      "lng": -87.65005,
+      "cat": "lived",
+      "desc": "Visiting researcher @UChicago",
+      "photo": ""
+    },
+    {
+      "name": "Shanghai",
+      "country": "China",
+      "cc": "CN",
+      "lat": 31.22222,
+      "lng": 121.45806,
+      "cat": "lived",
+      "desc": "Undergraduate study @Tongji University",
+      "photo": ""
+    },
+    {
+      "name": "New Orleans",
+      "country": "United States",
+      "cc": "US",
+      "lat": 29.95465,
+      "lng": -90.07507,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Siena",
+      "country": "Italy",
+      "cc": "IT",
+      "lat": 43.31822,
+      "lng": 11.33064,
+      "cat": "traveled",
+      "desc": "CCS'25 - my first time being invited as a keynote speaker (at the UrbanSys satellite)",
+      "photo": ""
+    },
+    {
+      "name": "Paris",
+      "country": "France",
+      "cc": "FR",
+      "lat": 48.85341,
+      "lng": 2.3488,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Lyon",
+      "country": "France",
+      "cc": "FR",
+      "lat": 45.74846,
+      "lng": 4.84671,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Barcelona",
+      "country": "Spain",
+      "cc": "ES",
+      "lat": 41.38879,
+      "lng": 2.15899,
+      "cat": "traveled",
+      "desc": "KDD'24",
+      "photo": ""
+    },
+    {
+      "name": "Jimbaran",
+      "country": "Indonesia",
+      "cc": "ID",
+      "lat": -8.79093,
+      "lng": 115.16006,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Harbin",
+      "country": "China",
+      "cc": "CN",
+      "lat": 45.75,
+      "lng": 126.65,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Jeju City",
+      "country": "South Korea",
+      "cc": "KR",
+      "lat": 33.50972,
+      "lng": 126.52194,
+      "cat": "traveled",
+      "desc": "IJCAI'24",
+      "photo": ""
+    },
+    {
+      "name": "Tokyo",
+      "country": "Japan",
+      "cc": "JP",
+      "lat": 35.6895,
+      "lng": 139.69171,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Xiamen",
+      "country": "China",
+      "cc": "CN",
+      "lat": 24.47979,
+      "lng": 118.08187,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Taichung",
+      "country": "China",
+      "cc": "TW",
+      "lat": 24.1469,
+      "lng": 120.6839,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Singapore",
+      "country": "Singapore",
+      "cc": "SG",
+      "lat": 1.28967,
+      "lng": 103.85007,
+      "cat": "traveled",
+      "desc": "Visited my best friend & Went to a SEVENTEEN concert!",
+      "photo": ""
+    },
+    {
+      "name": "Fort Worth",
+      "country": "United States",
+      "cc": "US",
+      "lat": 32.72541,
+      "lng": -97.32085,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "New York City",
+      "country": "United States",
+      "cc": "US",
+      "lat": 40.71427,
+      "lng": -74.00597,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Boston",
+      "country": "United States",
+      "cc": "US",
+      "lat": 42.35843,
+      "lng": -71.05977,
+      "cat": "lived",
+      "desc": "Postdoc @NortheasternU",
+      "photo": ""
+    },
+    {
+      "name": "Suzhou",
+      "country": "China",
+      "cc": "CN",
+      "lat": 31.30408,
+      "lng": 120.59538,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Guangzhou",
+      "country": "China",
+      "cc": "CN",
+      "lat": 23.11667,
+      "lng": 113.25,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Shenzhen",
+      "country": "China",
+      "cc": "CN",
+      "lat": 22.54554,
+      "lng": 114.0683,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Chengdu",
+      "country": "China",
+      "cc": "CN",
+      "lat": 30.66667,
+      "lng": 104.06667,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Yining",
+      "country": "China",
+      "cc": "CN",
+      "lat": 43.97799,
+      "lng": 81.51804,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Tekes",
+      "country": "China",
+      "cc": "CN",
+      "lat": 43.21669,
+      "lng": 81.83973,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Nanjing",
+      "country": "China",
+      "cc": "CN",
+      "lat": 32.06167,
+      "lng": 118.77778,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Hangzhou",
+      "country": "China",
+      "cc": "CN",
+      "lat": 30.29365,
+      "lng": 120.16142,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Jieyang",
+      "country": "China",
+      "cc": "CN",
+      "lat": 23.5418,
+      "lng": 116.36581,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Haikou",
+      "country": "China",
+      "cc": "CN",
+      "lat": 20.04583,
+      "lng": 110.34167,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Sanya",
+      "country": "China",
+      "cc": "CN",
+      "lat": 18.24306,
+      "lng": 109.505,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Limassol",
+      "country": "Cyprus",
+      "cc": "CY",
+      "lat": 34.68406,
+      "lng": 33.03794,
+      "cat": "traveled",
+      "desc": "ICWSM'23 - the very first conference I attended offline during PhD (after covid finally ended)",
+      "photo": ""
+    },
+    {
+      "name": "Seoul",
+      "country": "South Korea",
+      "cc": "KR",
+      "lat": 37.566,
+      "lng": 126.9784,
+      "cat": "transit",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Abu Dhabi",
+      "country": "UAE",
+      "cc": "AE",
+      "lat": 24.46667,
+      "lng": 54.36667,
+      "cat": "transit",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Doha",
+      "country": "Qatar",
+      "cc": "QA",
+      "lat": 25.28545,
+      "lng": 51.53096,
+      "cat": "transit",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Rome",
+      "country": "Italy",
+      "cc": "IT",
+      "lat": 41.89193,
+      "lng": 12.51133,
+      "cat": "transit",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Meizhou",
+      "country": "China",
+      "cc": "CN",
+      "lat": 24.28859,
+      "lng": 116.11768,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Jiangmen",
+      "country": "China",
+      "cc": "CN",
+      "lat": 22.58333,
+      "lng": 113.08333,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Dallas",
+      "country": "United States",
+      "cc": "US",
+      "lat": 32.78306,
+      "lng": -96.80667,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Marrakesh",
+      "country": "Morocco",
+      "cc": "MA",
+      "lat": 31.63416,
+      "lng": -7.99994,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Zhangzhou",
+      "country": "China",
+      "cc": "CN",
+      "lat": 24.51333,
+      "lng": 117.65556,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Puning",
+      "country": "China",
+      "cc": "CN",
+      "lat": 23.31072,
+      "lng": 116.16869,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Los Angeles",
+      "country": "United States",
+      "cc": "US",
+      "lat": 34.05223,
+      "lng": -118.24368,
+      "cat": "transit",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Yantai",
+      "country": "China",
+      "cc": "CN",
+      "region": "",
+      "lat": 37.47649,
+      "lng": 121.44081,
+      "cat": "traveled",
+      "desc": "Seals are the CUTEST!",
+      "photo": ""
+    },
+    {
+      "name": "Xi'an",
+      "country": "China",
+      "cc": "CN",
+      "region": "Shaanxi",
+      "lat": 34.261004,
+      "lng": 108.9423363,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Denver",
+      "country": "United States",
+      "cc": "US",
+      "region": "Colorado",
+      "lat": 39.7392364,
+      "lng": -104.984862,
+      "cat": "transit",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "San Francisco",
+      "country": "United States",
+      "cc": "US",
+      "region": "California",
+      "lat": 37.7879363,
+      "lng": -122.4075201,
+      "cat": "transit",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Burlington",
+      "country": "United States",
+      "cc": "US",
+      "region": "Vermont",
+      "lat": 44.4761601,
+      "lng": -73.212906,
+      "cat": "traveled",
+      "desc": "IC2S2'26",
+      "photo": ""
+    },
+    {
+      "name": "Jilin City",
+      "country": "China",
+      "cc": "CN",
+      "region": "Jilin",
+      "lat": 43.8349669,
+      "lng": 126.5438702,
+      "cat": "traveled",
+      "desc": "",
+      "photo": ""
+    },
+    {
+      "name": "Weihai",
+      "country": "China",
+      "cc": "CN",
+      "region": "Shandong",
+      "lat": 37.5120997,
+      "lng": 122.1152599,
+      "cat": "traveled",
+      "desc": "The 3rd Conference on Social Intelligence",
+      "photo": ""
+    }
+  ]
+}

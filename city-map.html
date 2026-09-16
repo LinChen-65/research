@@ -11,14 +11,10 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135d
 svg{display:block;width:100%;height:100vh}
 @keyframes pulse{0%{opacity:.4}50%{opacity:.1}100%{opacity:.4}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 /* Panel */
 .panel{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.92);border-radius:20px;padding:16px 20px;box-shadow:0 4px 20px rgba(0,0,0,.08);backdrop-filter:blur(10px);width:420px;max-height:calc(100vh - 80px);overflow-y:auto;z-index:10}
 .panel h1{font-size:18px;font-weight:700;margin-bottom:8px}
-.name-row{display:flex;gap:6px;margin-bottom:10px}
-.name-row input{flex:1;padding:6px 10px;border:1.5px solid #ddd;border-radius:10px;font-size:13px;outline:none;font-family:inherit}
-.name-row button{padding:6px 12px;border-radius:10px;border:none;background:#4ECDC4;color:#fff;font-size:12px;font-weight:600;cursor:pointer}
 .stats-row{display:flex;gap:16px;font-size:13px;color:#666;margin-bottom:8px}
 .stats-row b{color:#333;font-size:18px}
 .legend{display:flex;gap:6px;font-size:12px;margin-bottom:12px;flex-wrap:nowrap}
@@ -34,28 +30,6 @@ svg{display:block;width:100%;height:100vh}
 .extremes b{color:#333}
 .extremes .coord{color:#999}
 
-/* Search */
-.search-box{position:absolute;top:16px;right:16px;width:360px;z-index:10;display:none}
-.search-inner{background:rgba(255,255,255,.92);border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.08);backdrop-filter:blur(10px);overflow:hidden}
-.search-row{display:flex;align-items:center;padding:12px 16px;gap:8px}
-.search-row input{border:none;padding:4px 0;font-size:15px;outline:none;background:transparent;width:100%;font-family:inherit}
-.search-row .clear{cursor:pointer;color:#999;font-size:18px;display:none}
-.sr-list{border-top:1px solid #f0f0f0;max-height:400px;overflow-y:auto;display:none}
-.sr-item{padding:10px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.sr-item:hover{background:#F5F5F5}
-.sr-item .name{font-size:14px;font-weight:500}
-.sr-item .region{font-size:12px;color:#777;margin-top:1px}
-.sr-item .coords{font-size:11px;color:#bbb;margin-top:2px;font-family:'SF Mono',Consolas,monospace}
-.sr-item .added{font-size:11px;color:#aaa;margin-left:8px}
-.sr-item .plus{color:#4ECDC4;margin-left:8px;font-size:18px}
-.sr-empty{border-top:1px solid #f0f0f0;padding:12px 16px;color:#999;font-size:13px;display:none}
-.sr-loading{border-top:1px solid #f0f0f0;padding:12px 16px;color:#999;font-size:13px;display:none}
-
-/* Edit button */
-.edit-btn{position:absolute;bottom:20px;left:20px;display:flex;align-items:center;gap:8px;border:none;border-radius:14px;padding:10px 18px;font-size:14px;cursor:pointer;z-index:10;backdrop-filter:blur(10px)}
-.edit-btn.locked{background:rgba(255,255,255,.9);color:#888;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-.edit-btn.unlocked{background:rgba(78,205,196,.9);color:#fff;font-weight:600;box-shadow:0 4px 15px rgba(78,205,196,.3)}
-
 /* Tooltip */
 .tooltip{position:fixed;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.15);z-index:50;max-width:280px;overflow:hidden;animation:fadeIn .15s;pointer-events:none;display:none}
 .tooltip img{width:100%;max-height:200px;object-fit:contain;background:#f5f5f5}
@@ -67,58 +41,12 @@ svg{display:block;width:100%;height:100vh}
 .tooltip .tt-coords{font-size:11px;color:#bbb;margin-top:2px;font-family:'SF Mono',Consolas,monospace}
 .tooltip .tt-desc{font-size:13px;color:#555;line-height:1.5;margin-top:6px}
 
-/* Overlays */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;z-index:100;animation:fadeIn .2s}
-.overlay.show{display:flex}
-.modal{background:#fff;border-radius:20px;padding:28px;max-width:90vw;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.15)}
-.modal h3{font-size:20px;margin:0}
-.modal label{font-size:13px;font-weight:600;color:#555;display:block;margin-bottom:6px}
-.inp{width:100%;padding:10px 14px;border:2px solid #E0E0E0;border-radius:12px;font-size:14px;outline:none;transition:border .2s;box-sizing:border-box;font-family:inherit;margin-bottom:14px}
-.inp:focus{border-color:#4ECDC4}
-textarea.inp{resize:vertical}
-.cat-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.cat-btn{transition:all .2s;cursor:pointer;border:2px solid #eee;border-radius:12px;padding:8px 14px;background:#fff;font-size:13px;font-family:inherit}
-.cat-btn.act{transform:scale(1.05)}
-.modal-img{width:100%;max-height:240px;object-fit:contain;border-radius:12px;margin-bottom:14px;background:#f5f5f5}
-.btn-row{display:flex;gap:10px}
-.sbtn{background:linear-gradient(135deg,#4ECDC4,#44B09E);color:#fff;border:none;padding:12px 32px;border-radius:14px;font-size:16px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.sbtn:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(78,205,196,.4)}
-.dbtn{background:none;border:2px solid #FF6B6B;color:#FF6B6B;padding:10px 20px;border-radius:14px;font-size:14px;cursor:pointer;transition:all .2s}
-.dbtn:hover{background:#FF6B6B;color:#fff}
 .loader{display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:16px}
 .loader .icon{font-size:48px}
 .loader .text{color:#666;font-size:18px}
-.err-text{color:#FF6B6B;font-size:13px;margin-bottom:12px;display:none}
-
-/* Upload */
-.upload-row{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
-.upload-row .inp{margin-bottom:0;flex:1}
-.ubtn{padding:8px 14px;border-radius:12px;border:2px solid #4ECDC4;background:#F0FFFD;color:#4ECDC4;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s}
-.ubtn:hover{background:#4ECDC4;color:#fff}
-.ubtn:disabled{opacity:.5;cursor:not-allowed}
-.upload-status{font-size:12px;margin-bottom:10px;display:none}
 </style>
 </head>
 <body>
-
-<!-- ============================================================
-     CONFIGURATION: Fill in your jsonbin.io credentials below.
-     1. Sign up at https://jsonbin.io (free)
-     2. Create a bin with content: {"cities":[],"name":""}
-     3. Copy your Bin ID and Master Key below
-     4. Set your edit password
-============================================================ -->
-<script>
-const CONFIG = {
-  JSONBIN_BIN_ID: "6996570843b1c97be989e1a4",
-  JSONBIN_MASTER_KEY: "$2a$10$4WXx0diZYEyI.geFXNzne..sBZZ4yXY6Y7a8DNTWvj3R3dL5m.NFq",
-  GITHUB_REPO: "LinChen-65/research",
-  // GitHub token encrypted with edit password (AES-256-GCM + PBKDF2)
-  ENC_TOKEN: "PECqZGF7Oto1eX6iBnc/QlUoXkzBHIQj1EDvAZFhoUZdxH6txKRO//ONHqnmQzergTNg4rVCrZfWhnwBZ1+LPwAU/Ri1vfJSfYJR5+j5v45gQi7OY+dzZIUDQ4/PQQugWdct+c55SSet9MtLjg==",
-  ENC_SALT: "y5jbGFkXOLGy+OWPmpcbag==",
-  ENC_IV: "fzO4NnkZvxK1o+d3"
-};
-</script>
 
 <!-- Loading -->
 <div id="loader" class="loader"><span class="icon">🌍</span><span class="text">Loading map...</span></div>
@@ -129,10 +57,6 @@ const CONFIG = {
 <!-- Stats Panel -->
 <div class="panel" id="panel" style="display:none">
   <h1 id="title">🌍 My City Footprint</h1>
-  <div class="name-row" id="nameRow" style="display:none">
-    <input id="nameInput" placeholder="Enter your name...">
-    <button id="nameBtn">Save</button>
-  </div>
   <div class="stats-row">
     <span><b id="stTotal">0</b> cities</span>
     <span><b id="stCountries">0</b> countries</span>
@@ -157,23 +81,6 @@ const CONFIG = {
   </div>
 </div>
 
-<!-- Search -->
-<div class="search-box" id="searchBox">
-  <div class="search-inner">
-    <div class="search-row">
-      <span style="color:#999">🔍</span>
-      <input id="searchInput" placeholder="Search any city worldwide...">
-      <span class="clear" id="searchClear" onclick="clearSearch()">✕</span>
-    </div>
-    <div class="sr-loading" id="srLoading">⏳ Searching...</div>
-    <div class="sr-list" id="srList"></div>
-    <div class="sr-empty" id="srEmpty">No results found.</div>
-  </div>
-</div>
-
-<!-- Edit button -->
-<button class="edit-btn locked" id="editBtn" onclick="toggleEdit()">🔒 Unlock to Edit</button>
-
 <!-- Tooltip -->
 <div class="tooltip" id="tooltip">
   <img id="ttImg" src="" style="display:none">
@@ -185,57 +92,6 @@ const CONFIG = {
   </div>
 </div>
 
-<!-- City Modal -->
-<div class="overlay" id="cityOverlay" onclick="closeCityModal()">
-  <div class="modal" style="width:420px" onclick="event.stopPropagation()">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <h3 id="cityModalTitle">✨ Add City</h3>
-      <span style="cursor:pointer;color:#999;font-size:20px" onclick="closeCityModal()">✕</span>
-    </div>
-    <label>City Name</label>
-    <input class="inp" id="mName" placeholder="e.g. Paris">
-    <label>Country / Region</label>
-    <input class="inp" id="mCountry" placeholder="e.g. France">
-    <div id="mCoordRow" style="display:none">
-      <div style="display:flex;gap:10px;margin-bottom:14px">
-        <div style="flex:1"><label>Latitude</label><input class="inp" id="mLat"></div>
-        <div style="flex:1"><label>Longitude</label><input class="inp" id="mLng"></div>
-      </div>
-    </div>
-    <label>Category</label>
-    <div class="cat-row" id="catRow"></div>
-    <label>Photo (upload or paste URL)</label>
-    <div class="upload-row">
-      <input class="inp" id="mPhoto" placeholder="Paste URL or click Upload →">
-      <button class="ubtn" id="uploadBtn" onclick="triggerUpload()">📷 Upload</button>
-      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileSelect(event)">
-    </div>
-    <div class="upload-status" id="uploadStatus"></div>
-    <img class="modal-img" id="mPhotoPreview" style="display:none" onerror="this.style.display='none'">
-    <label>Description (optional)</label>
-    <textarea class="inp" id="mDesc" rows="3" placeholder="Share your memories..."></textarea>
-    <div class="btn-row" id="btnRow">
-      <button class="dbtn" id="mDelBtn" onclick="deleteCity()" style="display:none">🗑 Delete</button>
-      <div style="flex:1"></div>
-      <button class="sbtn" onclick="saveCity()">💾 Save</button>
-    </div>
-  </div>
-</div>
-
-<!-- Password Modal -->
-<div class="overlay" id="passOverlay" onclick="closePassModal()">
-  <div class="modal" style="width:360px" onclick="event.stopPropagation()">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-      <h3>🔑 Enter Password</h3>
-      <span style="cursor:pointer;color:#999;font-size:20px" onclick="closePassModal()">✕</span>
-    </div>
-    <p style="color:#777;font-size:14px;margin-bottom:16px;line-height:1.5">Enter your password to unlock edit mode.</p>
-    <input class="inp" type="password" id="passInput" placeholder="Enter password..." onkeydown="if(event.key==='Enter')checkPass()">
-    <div class="err-text" id="passErr">Incorrect password.</div>
-    <button class="sbtn" style="width:100%" onclick="checkPass()">Unlock</button>
-  </div>
-</div>
-
 <script>
 // === Country/Continent Data ===
 const CC_RAW="AF,Afghanistan,AS|AL,Albania,EU|DZ,Algeria,AF|AD,Andorra,EU|AO,Angola,AF|AG,Antigua and Barbuda,NA|AR,Argentina,SA|AM,Armenia,AS|AU,Australia,OC|AT,Austria,EU|AZ,Azerbaijan,AS|BS,Bahamas,NA|BH,Bahrain,AS|BD,Bangladesh,AS|BB,Barbados,NA|BY,Belarus,EU|BE,Belgium,EU|BZ,Belize,NA|BJ,Benin,AF|BT,Bhutan,AS|BO,Bolivia,SA|BA,Bosnia and Herzegovina,EU|BW,Botswana,AF|BR,Brazil,SA|BN,Brunei,AS|BG,Bulgaria,EU|BF,Burkina Faso,AF|BI,Burundi,AF|KH,Cambodia,AS|CM,Cameroon,AF|CA,Canada,NA|CV,Cape Verde,AF|CF,Central African Republic,AF|TD,Chad,AF|CL,Chile,SA|CN,China,AS|CO,Colombia,SA|KM,Comoros,AF|CD,DR Congo,AF|CG,Congo,AF|CR,Costa Rica,NA|CI,Ivory Coast,AF|HR,Croatia,EU|CU,Cuba,NA|CY,Cyprus,EU|CZ,Czech Republic,EU|DK,Denmark,EU|DJ,Djibouti,AF|DM,Dominica,NA|DO,Dominican Republic,NA|EC,Ecuador,SA|EG,Egypt,AF|SV,El Salvador,NA|GQ,Equatorial Guinea,AF|ER,Eritrea,AF|EE,Estonia,EU|SZ,Eswatini,AF|ET,Ethiopia,AF|FJ,Fiji,OC|FI,Finland,EU|FR,France,EU|GA,Gabon,AF|GM,Gambia,AF|GE,Georgia,AS|DE,Germany,EU|GH,Ghana,AF|GR,Greece,EU|GD,Grenada,NA|GT,Guatemala,NA|GN,Guinea,AF|GW,Guinea-Bissau,AF|GY,Guyana,SA|HT,Haiti,NA|HN,Honduras,NA|HU,Hungary,EU|IS,Iceland,EU|IN,India,AS|ID,Indonesia,AS|IR,Iran,AS|IQ,Iraq,AS|IE,Ireland,EU|IL,Israel,AS|IT,Italy,EU|JM,Jamaica,NA|JP,Japan,AS|JO,Jordan,AS|KZ,Kazakhstan,AS|KE,Kenya,AF|KI,Kiribati,OC|KP,North Korea,AS|KR,South Korea,AS|KW,Kuwait,AS|KG,Kyrgyzstan,AS|LA,Laos,AS|LV,Latvia,EU|LB,Lebanon,AS|LS,Lesotho,AF|LR,Liberia,AF|LY,Libya,AF|LI,Liechtenstein,EU|LT,Lithuania,EU|LU,Luxembourg,EU|MG,Madagascar,AF|MW,Malawi,AF|MY,Malaysia,AS|MV,Maldives,AS|ML,Mali,AF|MT,Malta,EU|MH,Marshall Islands,OC|MR,Mauritania,AF|MU,Mauritius,AF|MX,Mexico,NA|FM,Micronesia,OC|MD,Moldova,EU|MC,Monaco,EU|MN,Mongolia,AS|ME,Montenegro,EU|MA,Morocco,AF|MZ,Mozambique,AF|MM,Myanmar,AS|NA,Namibia,AF|NR,Nauru,OC|NP,Nepal,AS|NL,Netherlands,EU|NZ,New Zealand,OC|NI,Nicaragua,NA|NE,Niger,AF|NG,Nigeria,AF|MK,North Macedonia,EU|NO,Norway,EU|OM,Oman,AS|PK,Pakistan,AS|PW,Palau,OC|PA,Panama,NA|PG,Papua New Guinea,OC|PY,Paraguay,SA|PE,Peru,SA|PH,Philippines,AS|PL,Poland,EU|PT,Portugal,EU|QA,Qatar,AS|RO,Romania,EU|RU,Russia,EU|RW,Rwanda,AF|KN,Saint Kitts and Nevis,NA|LC,Saint Lucia,NA|VC,Saint Vincent,NA|WS,Samoa,OC|SM,San Marino,EU|ST,Sao Tome and Principe,AF|SA,Saudi Arabia,AS|SN,Senegal,AF|RS,Serbia,EU|SC,Seychelles,AF|SL,Sierra Leone,AF|SG,Singapore,AS|SK,Slovakia,EU|SI,Slovenia,EU|SB,Solomon Islands,OC|SO,Somalia,AF|ZA,South Africa,AF|SS,South Sudan,AF|ES,Spain,EU|LK,Sri Lanka,AS|SD,Sudan,AF|SR,Suriname,SA|SE,Sweden,EU|CH,Switzerland,EU|SY,Syria,AS|TW,Taiwan,AS|TJ,Tajikistan,AS|TZ,Tanzania,AF|TH,Thailand,AS|TL,Timor-Leste,AS|TG,Togo,AF|TO,Tonga,OC|TT,Trinidad and Tobago,NA|TN,Tunisia,AF|TR,Turkey,EU|TM,Turkmenistan,AS|TV,Tuvalu,OC|UG,Uganda,AF|UA,Ukraine,EU|AE,UAE,AS|GB,United Kingdom,EU|US,United States,NA|UY,Uruguay,SA|UZ,Uzbekistan,AS|VU,Vanuatu,OC|VA,Vatican,EU|VE,Venezuela,SA|VN,Vietnam,AS|YE,Yemen,AS|ZM,Zambia,AF|ZW,Zimbabwe,AF|HK,Hong Kong,AS|MO,Macau,AS|PS,Palestine,AS|XK,Kosovo,EU|PR,Puerto Rico,NA";
@@ -244,106 +100,48 @@ const CDATA={};
 CC_RAW.split("|").forEach(e=>{const[c,n,co]=e.split(",");CDATA[c]={name:n,cont:co}});
 const CATS={lived:{label:"🏠 Lived",color:"#FF6B6B",bg:"#FFF0F0"},traveled:{label:"✈️ Traveled",color:"#4ECDC4",bg:"#F0FFFD"},transit:{label:"🔄 Passed Through",color:"#FFD166",bg:"#FFFBF0"}};
 
-// ==========================================================
-//  Nominatim Geocoding (replaces manual lookup tables)
-// ==========================================================
-const NOMINATIM_BASE = "https://nominatim.openstreetmap.org";
-const reverseCache = new Map();
-
-// Reverse geocode: lat,lng → { region, country, cc }
-async function reverseGeocode(lat, lng) {
-  const key = parseFloat(lat).toFixed(3) + "," + parseFloat(lng).toFixed(3);
-  if (reverseCache.has(key)) return reverseCache.get(key);
-  try {
-    const url = `${NOMINATIM_BASE}/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1&zoom=10&accept-language=en`;
-    const resp = await fetch(url);
-    const data = await resp.json();
-    const addr = data.address || {};
-    const result = {
-      region: addr.state || addr.province || addr.state_district || addr.region || "",
-      country: addr.country || "",
-      cc: (addr.country_code || "").toUpperCase()
-    };
-    reverseCache.set(key, result);
+// === Reverse geocoding (fills tooltip region when not stored) ===
+const NOMINATIM_BASE="https://nominatim.openstreetmap.org";
+const reverseCache=new Map();
+async function reverseGeocode(lat,lng){
+  const key=parseFloat(lat).toFixed(3)+","+parseFloat(lng).toFixed(3);
+  if(reverseCache.has(key))return reverseCache.get(key);
+  try{
+    const url=`${NOMINATIM_BASE}/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1&zoom=10&accept-language=en`;
+    const resp=await fetch(url);
+    const data=await resp.json();
+    const addr=data.address||{};
+    const result={region:addr.state||addr.province||addr.state_district||addr.region||"",country:addr.country||"",cc:(addr.country_code||"").toUpperCase()};
+    reverseCache.set(key,result);
     return result;
-  } catch (e) {
-    console.warn("Reverse geocode failed:", e);
-    return { region: "", country: "", cc: "" };
-  }
+  }catch(e){return{region:"",country:"",cc:""}}
 }
 
-// Search: query → array of place objects
-let searchAbort = null;
-async function nominatimSearch(query) {
-  if (searchAbort) searchAbort.abort();
-  const controller = new AbortController();
-  searchAbort = controller;
-  const url = `${NOMINATIM_BASE}/search?q=${encodeURIComponent(query)}&format=json&addressdetails=1&limit=12&accept-language=en`;
-  const resp = await fetch(url, { signal: controller.signal });
-  return resp.json();
-}
-
-// Extract the best city-level name from a Nominatim address object
-function extractCityName(addr, fallbackName) {
-  return addr.city || addr.town || addr.village || addr.hamlet || addr.municipality || fallbackName || "";
-}
-
-function formatCoord(lat, lng) {
-  lat = parseFloat(lat); lng = parseFloat(lng);
-  if (isNaN(lat) || isNaN(lng)) return "";
-  const la = Math.abs(lat).toFixed(2) + "°" + (lat >= 0 ? "N" : "S");
-  const lo = Math.abs(lng).toFixed(2) + "°" + (lng >= 0 ? "E" : "W");
-  return la + ", " + lo;
+function formatCoord(lat,lng){
+  lat=parseFloat(lat);lng=parseFloat(lng);
+  if(isNaN(lat)||isNaN(lng))return"";
+  const la=Math.abs(lat).toFixed(2)+"°"+(lat>=0?"N":"S");
+  const lo=Math.abs(lng).toFixed(2)+"°"+(lng>=0?"E":"W");
+  return la+", "+lo;
 }
 
 // === State ===
 let cities=[], ownerName="", geoData=null;
-let editMode=false, groupBy="continent";
-let modalIdx=-1, modalIsNew=true, modalCustom=false;
+let groupBy="continent";
 let proj, path, zoomTf=d3.zoomIdentity;
-let githubToken=null; // Decrypted in memory only after correct password
 
-// === Token Decryption (AES-256-GCM + PBKDF2) ===
-function b64toU8(b64){return Uint8Array.from(atob(b64),c=>c.charCodeAt(0))}
-async function decryptToken(password){
-  try{
-    const salt=b64toU8(CONFIG.ENC_SALT);
-    const iv=b64toU8(CONFIG.ENC_IV);
-    const data=b64toU8(CONFIG.ENC_TOKEN);
-    const enc=new TextEncoder();
-    const keyMaterial=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
-    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},keyMaterial,{name:"AES-GCM",length:256},false,["decrypt"]);
-    const decrypted=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
-    const token=new TextDecoder().decode(decrypted);
-    if(token.startsWith("github_pat_"))return token;
-    return null;
-  }catch(e){return null}
-}
-
-// === jsonbin.io API ===
-const API_URL=()=>`https://api.jsonbin.io/v3/b/${CONFIG.JSONBIN_BIN_ID}`;
-const API_HEADERS=()=>({"Content-Type":"application/json","X-Master-Key":CONFIG.JSONBIN_MASTER_KEY});
-
+// === Load city data from repo (read-only) ===
 async function loadData(){
   try{
-    const r=await fetch(API_URL()+"/latest",{headers:API_HEADERS()});
+    const r=await fetch("cities.json?t="+Date.now());
     const d=await r.json();
-    if(d.record){
-      cities=d.record.cities||[];
-      ownerName=d.record.name||"";
-    }
-  }catch(e){console.error("Load error:",e)}
+    cities=d.cities||[];
+    ownerName=d.name||"";
+  }catch(e){console.error("Load error:",e);cities=[];ownerName=""}
 }
 
-async function saveData(){
-  try{
-    await fetch(API_URL(),{method:"PUT",headers:API_HEADERS(),body:JSON.stringify({cities,name:ownerName})});
-  }catch(e){console.error("Save error:",e)}
-}
-
-// === Init (no longer loads cities.json) ===
 async function init(){
-  const topoRaw = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r=>r.json());
+  const topoRaw=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r=>r.json());
   geoData=topoFeature(topoRaw,"countries");
   await loadData();
   document.getElementById("loader").style.display="none";
@@ -352,21 +150,6 @@ async function init(){
   renderMap();
   updateStats();
   updateTitle();
-
-  // Search with debounce
-  let timer;
-  const si=document.getElementById("searchInput");
-  si.addEventListener("input",()=>{
-    clearTimeout(timer);
-    document.getElementById("searchClear").style.display=si.value?"block":"none";
-    timer=setTimeout(()=>doSearch(si.value),450);
-  });
-
-  // Photo preview
-  document.getElementById("mPhoto").addEventListener("input",e=>{
-    const img=document.getElementById("mPhotoPreview");
-    if(e.target.value){img.src=e.target.value;img.style.display="block"}else img.style.display="none";
-  });
 }
 
 // === TopoJSON ===
@@ -396,14 +179,6 @@ function renderMap(){
   });
   svg.call(zoom);
 
-  svg.on("dblclick.custom",e=>{
-    if(!editMode)return;
-    e.preventDefault();
-    const[mx,my]=d3.pointer(e);
-    const coords=proj.invert([(mx-zoomTf.x)/zoomTf.k,(my-zoomTf.y)/zoomTf.k]);
-    if(coords)openCityModal(-1,true,{lat:coords[1].toFixed(2),lng:coords[0].toFixed(2),custom:true});
-  });
-
   colorCountries();
   renderMarkers();
 }
@@ -422,20 +197,18 @@ function renderMarkers(){
   g.selectAll("circle.cp").remove();
   g.selectAll("circle.cm").remove();
 
-  cities.forEach((c,i)=>{
+  cities.forEach((c)=>{
     const[x,y]=proj([c.lng,c.lat]);
     g.append("circle").attr("class","cp").attr("cx",x).attr("cy",y).attr("r",10/k)
       .attr("fill","none").attr("stroke",CATS[c.cat].color).attr("stroke-width",1.5/k).attr("opacity",.4).style("animation","pulse 2s infinite");
-    const m=g.append("circle").attr("class","cm").attr("cx",x).attr("cy",y).attr("r",6/k)
+    g.append("circle").attr("class","cm").attr("cx",x).attr("cy",y).attr("r",6/k)
       .attr("fill",CATS[c.cat].color).attr("stroke","#fff").attr("stroke-width",2/k)
       .style("cursor","pointer").style("filter","drop-shadow(0 1px 2px rgba(0,0,0,0.3))")
       .on("mouseenter",()=>{showTooltip(c,x,y)}).on("mouseleave",()=>hideTooltip());
-    if(editMode)m.on("click",()=>openCityModal(i,false));
-    else m.on("click",null);
   });
 }
 
-// === Tooltip (uses Nominatim reverse geocoding with cache) ===
+// === Tooltip ===
 function showTooltip(c,mx,my){
   const tt=document.getElementById("tooltip");
   const rect=document.getElementById("map").getBoundingClientRect();
@@ -443,10 +216,10 @@ function showTooltip(c,mx,my){
 
   const img=document.getElementById("ttImg");
   if(c.photo){
-    img.src="";                                      // Clear previous src to force reload
+    img.src="";
     img.onerror=function(){this.style.display="none"};
     img.onload=function(){this.style.display="block"};
-    img.style.display="none";                        // Hide until loaded
+    img.style.display="none";
     img.src=c.photo;
   }else{
     img.style.display="none";
@@ -454,32 +227,28 @@ function showTooltip(c,mx,my){
   document.getElementById("ttDot").style.background=CATS[c.cat]?.color;
   document.getElementById("ttName").textContent=c.name;
 
-  // Build meta line: use stored region if available, otherwise fetch
-  const catLabel = CATS[c.cat]?.label || "";
-  const buildMeta = (region) => {
-    const parts = [];
-    if (region) parts.push(region);
-    if (c.country) parts.push(c.country);
+  const catLabel=CATS[c.cat]?.label||"";
+  const buildMeta=(region)=>{
+    const parts=[];
+    if(region)parts.push(region);
+    if(c.country)parts.push(c.country);
     parts.push(catLabel);
     return parts.join(" · ");
   };
+  document.getElementById("ttMeta").textContent=buildMeta(c.region||"");
 
-  document.getElementById("ttMeta").textContent = buildMeta(c.region || "");
-
-  // If no stored region, fetch asynchronously and update tooltip in place
-  if (!c.region && c.lat && c.lng) {
-    reverseGeocode(c.lat, c.lng).then(info => {
-      if (info.region && tt.style.display !== "none") {
-        document.getElementById("ttMeta").textContent = buildMeta(info.region);
+  if(!c.region&&c.lat&&c.lng){
+    reverseGeocode(c.lat,c.lng).then(info=>{
+      if(info.region&&tt.style.display!=="none"){
+        document.getElementById("ttMeta").textContent=buildMeta(info.region);
       }
-    }).catch(() => {});
+    }).catch(()=>{});
   }
 
-  // Coordinates
-  const coordStr = formatCoord(c.lat, c.lng);
-  const ttCoords = document.getElementById("ttCoords");
-  if (coordStr) { ttCoords.textContent = coordStr; ttCoords.style.display = "block"; }
-  else { ttCoords.style.display = "none"; }
+  const coordStr=formatCoord(c.lat,c.lng);
+  const ttCoords=document.getElementById("ttCoords");
+  if(coordStr){ttCoords.textContent=coordStr;ttCoords.style.display="block"}
+  else{ttCoords.style.display="none"}
 
   const desc=document.getElementById("ttDesc");
   if(c.desc){desc.textContent=c.desc;desc.style.display="block"}else desc.style.display="none";
@@ -539,331 +308,6 @@ function setGroupBy(v){
 
 function updateTitle(){
   document.getElementById("title").textContent="🌍 "+(ownerName?ownerName+"'s City Footprint":"My City Footprint");
-  document.getElementById("nameInput").value=ownerName;
-}
-
-// ==========================================================
-//  Search (now powered by Nominatim Search API)
-// ==========================================================
-let searchSeq = 0;   // avoid stale results overwriting newer ones
-
-async function doSearch(q){
-  const list=document.getElementById("srList");
-  const empty=document.getElementById("srEmpty");
-  const loading=document.getElementById("srLoading");
-
-  if(!q||q.length<2){
-    list.style.display="none";empty.style.display="none";loading.style.display="none";
-    return;
-  }
-
-  const seq = ++searchSeq;
-  loading.style.display="block";
-  list.style.display="none";
-  empty.style.display="none";
-
-  try {
-    const results = await nominatimSearch(q);
-
-    // Discard if a newer search has started
-    if (seq !== searchSeq) return;
-    loading.style.display="none";
-
-    if (!results || results.length===0) {
-      empty.style.display="block";
-      return;
-    }
-
-    list.style.display="block";
-    list.innerHTML = results.map((r, i) => {
-      const lat = parseFloat(r.lat);
-      const lng = parseFloat(r.lon);
-      const addr = r.address || {};
-      const cityName = extractCityName(addr, r.name);
-      const region = addr.state || addr.province || addr.state_district || addr.region || "";
-      const country = addr.country || "";
-      const cc = (addr.country_code || "").toUpperCase();
-      const exists = cities.some(c => Math.abs(c.lat-lat)<0.01 && Math.abs(c.lng-lng)<0.01);
-      const coordStr = formatCoord(lat, lng);
-
-      let regionLine = "";
-      if (region && country) regionLine = region + ", " + country;
-      else if (country) regionLine = country;
-
-      return `<div class="sr-item" style="opacity:${exists?.5:1};cursor:${exists?"default":"pointer"}"
-        onclick="${exists?"":("addFromSearch("+i+")")}"
-        data-idx="${i}" data-lat="${lat}" data-lng="${lng}"
-        data-name="${cityName.replace(/"/g,"&quot;")}"
-        data-country="${country.replace(/"/g,"&quot;")}"
-        data-cc="${cc}"
-        data-region="${region.replace(/"/g,"&quot;")}">
-        <div style="flex:1;min-width:0">
-          <div class="name">${cityName}</div>
-          <div class="region">${regionLine}</div>
-          <div class="coords">${coordStr}</div>
-        </div>
-        ${exists?'<span class="added">Added</span>':'<span class="plus">+</span>'}
-      </div>`;
-    }).join("");
-
-  } catch(e) {
-    if (e.name === "AbortError") return;   // cancelled by newer search
-    if (seq !== searchSeq) return;
-    loading.style.display="none";
-    list.style.display="block";
-    list.innerHTML='<div style="padding:12px 16px;color:#FF6B6B;font-size:13px">Search request failed. Please try again.</div>';
-    console.error("Search error:",e);
-  }
-}
-
-function addFromSearch(i){
-  const el=document.querySelectorAll(".sr-item")[i];
-  if(!el)return;
-  openCityModal(-1,true,{
-    name: el.dataset.name,
-    country: el.dataset.country,
-    cc: el.dataset.cc,
-    region: el.dataset.region,
-    lat: parseFloat(el.dataset.lat),
-    lng: parseFloat(el.dataset.lng)
-  });
-  clearSearch();
-}
-
-function clearSearch(){
-  document.getElementById("searchInput").value="";
-  document.getElementById("searchClear").style.display="none";
-  document.getElementById("srList").style.display="none";
-  document.getElementById("srEmpty").style.display="none";
-  document.getElementById("srLoading").style.display="none";
-}
-
-// === Edit Mode ===
-function toggleEdit(){
-  if(editMode){
-    editMode=false;
-    githubToken=null; // Clear token from memory
-    document.getElementById("editBtn").className="edit-btn locked";
-    document.getElementById("editBtn").innerHTML="🔒 Unlock to Edit";
-    document.getElementById("searchBox").style.display="none";
-    document.getElementById("nameRow").style.display="none";
-    renderMarkers();
-  }else{
-    document.getElementById("passOverlay").classList.add("show");
-    document.getElementById("passInput").value="";
-    document.getElementById("passErr").style.display="none";
-    setTimeout(()=>document.getElementById("passInput").focus(),100);
-  }
-}
-
-async function checkPass(){
-  const password=document.getElementById("passInput").value;
-  const token=await decryptToken(password);
-  if(token){
-    githubToken=token;
-    editMode=true;
-    document.getElementById("passOverlay").classList.remove("show");
-    document.getElementById("editBtn").className="edit-btn unlocked";
-    document.getElementById("editBtn").innerHTML="🔓 Edit Mode · Click to Lock";
-    document.getElementById("searchBox").style.display="block";
-    document.getElementById("nameRow").style.display="flex";
-    renderMarkers();
-  }else{
-    document.getElementById("passErr").style.display="block";
-  }
-}
-
-function closePassModal(){document.getElementById("passOverlay").classList.remove("show")}
-
-// === Name ===
-document.addEventListener("DOMContentLoaded",()=>{
-  document.getElementById("nameBtn").addEventListener("click",()=>{
-    ownerName=document.getElementById("nameInput").value.trim();
-    updateTitle();saveData();
-  });
-});
-
-// === City Modal ===
-function openCityModal(idx,isNew,data){
-  modalIdx=idx;modalIsNew=isNew;modalCustom=data?.custom||false;
-  const c=isNew?(data||{}):{...cities[idx]};
-
-  document.getElementById("cityModalTitle").textContent=isNew?"✨ Add City":"✏️ Edit City";
-  document.getElementById("mName").value=c.name||"";
-  document.getElementById("mCountry").value=c.country||"";
-  document.getElementById("mLat").value=c.lat||"";
-  document.getElementById("mLng").value=c.lng||"";
-  document.getElementById("mPhoto").value=c.photo||"";
-  document.getElementById("mDesc").value=c.desc||"";
-  document.getElementById("mCoordRow").style.display=modalCustom?"block":"none";
-  document.getElementById("mDelBtn").style.display=isNew?"none":"inline-block";
-
-  const img=document.getElementById("mPhotoPreview");
-  if(c.photo){img.src=c.photo;img.style.display="block"}else img.style.display="none";
-
-  // Reset upload state
-  document.getElementById("uploadStatus").style.display="none";
-  document.getElementById("uploadBtn").disabled=false;
-  document.getElementById("fileInput").value="";
-
-  const cat=c.cat||"traveled";
-  document.getElementById("catRow").innerHTML=Object.entries(CATS).map(([k,v])=>
-    `<button class="cat-btn${cat===k?" act":""}" style="color:${v.color};border-color:${cat===k?v.color:"#eee"};background:${cat===k?v.bg:"#fff"}" onclick="pickCat('${k}')">${v.label}</button>`
-  ).join("");
-
-  document.getElementById("cityOverlay").classList.add("show");
-}
-
-function pickCat(k){
-  document.querySelectorAll(".cat-btn").forEach(b=>{
-    const ck=Object.keys(CATS).find(c=>b.textContent.includes(CATS[c].label.split(" ").slice(1).join(" ")));
-    if(!ck)return;
-    const isAct=ck===k;
-    b.className="cat-btn"+(isAct?" act":"");
-    b.style.borderColor=isAct?CATS[ck].color:"#eee";
-    b.style.background=isAct?CATS[ck].bg:"#fff";
-  });
-}
-
-function getSelectedCat(){
-  const btn=document.querySelector(".cat-btn.act");
-  if(!btn)return"traveled";
-  return Object.keys(CATS).find(k=>btn.textContent.includes(CATS[k].label.split(" ").slice(1).join(" ")))||"traveled";
-}
-
-function closeCityModal(){document.getElementById("cityOverlay").classList.remove("show")}
-
-function deleteCity(){
-  if(!modalIsNew&&modalIdx>=0){cities.splice(modalIdx,1);closeCityModal();refresh();saveData()}
-}
-
-function refresh(){colorCountries();renderMarkers();updateStats()}
-
-// Override openCityModal to preserve cc + region
-const _open=openCityModal;
-openCityModal=function(idx,isNew,data){
-  _open(idx,isNew,data);
-  const row = document.getElementById("catRow");
-  if(data?.cc)    row.dataset.cc=data.cc;
-  else if(!isNew&&cities[idx]) row.dataset.cc=cities[idx].cc||"";
-  else row.dataset.cc="";
-  if(data?.region) row.dataset.region=data.region;
-  else if(!isNew&&cities[idx]) row.dataset.region=cities[idx].region||"";
-  else row.dataset.region="";
-};
-
-// Patch saveCity to persist cc + region
-saveCity=function(){
-  const name=document.getElementById("mName").value.trim();
-  if(!name)return;
-  const row = document.getElementById("catRow");
-  const c={
-    name,
-    country: document.getElementById("mCountry").value.trim(),
-    cc: row.dataset.cc||"",
-    region: row.dataset.region||"",
-    lat: parseFloat(document.getElementById("mLat").value),
-    lng: parseFloat(document.getElementById("mLng").value),
-    cat: getSelectedCat(),
-    desc: document.getElementById("mDesc").value.trim(),
-    photo: document.getElementById("mPhoto").value.trim()
-  };
-  if(modalIsNew)cities.push(c);else cities[modalIdx]=c;
-  closeCityModal();refresh();saveData();
-};
-
-// ==========================================================
-//  Photo Upload (compress → GitHub Contents API)
-// ==========================================================
-function triggerUpload(){
-  document.getElementById("fileInput").click();
-}
-
-async function handleFileSelect(event){
-  const file=event.target.files[0];
-  if(!file)return;
-
-  const status=document.getElementById("uploadStatus");
-  const btn=document.getElementById("uploadBtn");
-  status.style.display="block";
-  status.style.color="#999";
-  status.textContent="⏳ Compressing image...";
-  btn.disabled=true;
-
-  try{
-    const base64=await compressImage(file,1200,0.8);
-    status.textContent="⏳ Uploading to GitHub...";
-
-    const cityName=document.getElementById("mName").value.trim()||"photo";
-    const safeName=cityName.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,"-").replace(/^-|-$/g,"");
-    const filename=safeName+"-"+Date.now()+".jpg";
-
-    const photoUrl=await uploadToGitHub(filename,base64);
-
-    document.getElementById("mPhoto").value=photoUrl;
-    const img=document.getElementById("mPhotoPreview");
-    // Show local preview immediately (GitHub raw URL may take a moment)
-    img.src="data:image/jpeg;base64,"+base64;
-    img.style.display="block";
-
-    status.style.color="#4ECDC4";
-    status.textContent="✅ Upload complete!";
-    setTimeout(()=>{status.style.display="none"},3000);
-  }catch(e){
-    console.error("Upload error:",e);
-    status.style.color="#FF6B6B";
-    status.textContent="❌ Upload failed: "+e.message;
-  }
-  btn.disabled=false;
-  event.target.value="";
-}
-
-function compressImage(file,maxSize,quality){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=e=>{
-      const img=new Image();
-      img.onload=()=>{
-        const canvas=document.createElement("canvas");
-        let w=img.width,h=img.height;
-        if(w>maxSize||h>maxSize){
-          if(w>h){h=Math.round(h*maxSize/w);w=maxSize}
-          else{w=Math.round(w*maxSize/h);h=maxSize}
-        }
-        canvas.width=w;canvas.height=h;
-        canvas.getContext("2d").drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL("image/jpeg",quality).split(",")[1]);
-      };
-      img.onerror=reject;
-      img.src=e.target.result;
-    };
-    reader.onerror=reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-async function uploadToGitHub(filename,base64Content){
-  if(!githubToken)throw new Error("Not authenticated");
-  const[owner,repo]=CONFIG.GITHUB_REPO.split("/");
-  const filePath="photos/"+filename;
-  const resp=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`,{
-    method:"PUT",
-    headers:{
-      "Authorization":"Bearer "+githubToken,
-      "Accept":"application/vnd.github+json",
-      "Content-Type":"application/json"
-    },
-    body:JSON.stringify({
-      message:"Add travel photo: "+filename,
-      content:base64Content
-    })
-  });
-  if(!resp.ok){
-    const err=await resp.json();
-    throw new Error(err.message||"GitHub API error");
-  }
-  // Return raw URL (available immediately, no need to wait for Pages deploy)
-  return `https://raw.githubusercontent.com/${owner}/${repo}/main/${filePath}`;
 }
 
 init().catch(e=>{console.error(e);document.getElementById("loader").innerHTML='<span class="icon">😢</span><span class="text">Failed to load. Please refresh.</span>'});

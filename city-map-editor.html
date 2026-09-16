@@ -14,24 +14,28 @@ svg{display:block;width:100%;height:100vh}
 
 /* Panel */
 .panel{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.92);border-radius:20px;padding:16px 20px;box-shadow:0 4px 20px rgba(0,0,0,.08);backdrop-filter:blur(10px);width:420px;max-height:calc(100vh - 80px);overflow-y:auto;z-index:10}
-.panel h1{font-size:18px;font-weight:700;margin-bottom:8px}
-.name-row{display:flex;gap:6px;margin-bottom:10px}
+.panel h1{font-size:17px;font-weight:700;margin-bottom:16px;color:#1f2937;letter-spacing:-.2px}
+.name-row{display:flex;gap:6px;margin-bottom:14px}
 .name-row input{flex:1;padding:6px 10px;border:1.5px solid #ddd;border-radius:10px;font-size:13px;outline:none;font-family:inherit}
 .name-row button{padding:6px 12px;border-radius:10px;border:none;background:#4ECDC4;color:#fff;font-size:12px;font-weight:600;cursor:pointer}
-.stats-row{display:flex;gap:16px;font-size:13px;color:#666;margin-bottom:8px}
-.stats-row b{color:#333;font-size:18px}
-.legend{display:flex;gap:6px;font-size:12px;margin-bottom:12px;flex-wrap:nowrap}
-.legend-item{display:flex;align-items:center;gap:4px;white-space:nowrap;padding:2px 8px;border-radius:8px}
+.section-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:#9ca3af;margin-bottom:8px}
+.stats-row{display:flex;gap:24px;font-size:13px;color:#9ca3af;margin-bottom:14px}
+.stats-row b{color:#1f2937;font-size:20px;font-weight:700;margin-right:4px}
+.legend{display:flex;gap:6px;font-size:13px;margin-bottom:2px;flex-wrap:nowrap}
+.legend-item{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:3px 9px;border-radius:8px;color:#4b5563}
+.legend-item b{color:#1f2937}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
-.divider{border-top:1px solid #eee;padding-top:10px;margin-top:8px}
-.toggle-row{display:flex;gap:6px;margin-bottom:8px}
-.tb{padding:4px 12px;border-radius:8px;border:1.5px solid #ddd;background:#fff;font-size:12px;cursor:pointer;font-family:inherit;transition:all .2s}
+.divider{border-top:1px solid #f0f0f0;padding-top:14px;margin-top:14px}
+.toggle-row{display:flex;gap:6px;margin-bottom:10px}
+.tb{padding:5px 13px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;font-size:12px;color:#6b7280;cursor:pointer;font-family:inherit;transition:all .2s}
+.tb:hover{border-color:#4ECDC4;color:#4ECDC4}
 .tb.act{background:#4ECDC4;color:#fff;border-color:#4ECDC4}
-.tags{display:flex;flex-wrap:wrap;gap:2px}
-.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:12px;background:#f5f5f5;color:#555;margin:2px}
-.extremes{display:flex;gap:12px;font-size:12px;color:#666;flex-wrap:nowrap;margin-top:6px}
-.extremes b{color:#333}
-.extremes .coord{color:#999}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:8px;font-size:13px;background:#f3f4f6;color:#4b5563;margin:0}
+.tag b{color:#1f2937}
+.extremes{display:flex;gap:14px;font-size:13px;color:#6b7280;flex-wrap:nowrap;margin-top:0}
+.extremes b{color:#374151}
+.extremes .coord{color:#9ca3af}
 
 /* Search */
 .search-box{position:absolute;top:16px;right:16px;width:360px;z-index:10;display:none}
@@ -133,6 +137,7 @@ textarea.inp{resize:vertical}
   </div>
   <div id="extraStats" style="display:none">
     <div class="divider">
+      <div class="section-label">Breakdown</div>
       <div class="toggle-row">
         <button class="tb act" id="btnContinent" onclick="setGroupBy('continent')">By Continent</button>
         <button class="tb" id="btnCountry" onclick="setGroupBy('country')">By Country</button>
@@ -140,7 +145,7 @@ textarea.inp{resize:vertical}
       <div class="tags" id="groupTags"></div>
     </div>
     <div class="divider">
-      <div style="font-size:13px;font-weight:600;color:#555;margin-bottom:6px">🧭 Extremes</div>
+      <div class="section-label">Extremes</div>
       <div class="extremes" id="extremes"></div>
     </div>
   </div>

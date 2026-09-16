@@ -59,17 +59,25 @@
                 You can also find my articles on my <a href="https://scholar.google.com/citations?user=uxaP8ZcAAAAJ&hl=en" target="_blank" style="color: #2563eb; text-decoration: none; border-bottom: 1px solid #2563eb;">Google Scholar profile</a>. <br>(* indicates equal contribution.)
             </p>
             
+            <div class="field-filters" id="field-filters">
+                <button class="field-button active" data-field="All" onclick="selectField(this)">All</button>
+                <button class="field-button" data-field="Urban Science" onclick="selectField(this)">Urban Science</button>
+                <button class="field-button" data-field="LLM" onclick="selectField(this)">LLM</button>
+                <button class="field-button" data-field="AI Agent Behavioral Science" onclick="selectField(this)">AI Agent Behavioral Science</button>
+                <button class="field-button" data-field="Science of Science" onclick="selectField(this)">Science of Science</button>
+            </div>
+
             <div class="search-box">
                 <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
-                <input type="text" id="search-input" placeholder="Search by title or keyword..." oninput="filterPublications()">
+                <input type="text" id="search-input" placeholder="Search by title..." oninput="filterPublications()">
             </div>
 
             <div id="publications-list">
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="LLM;Science of Science">
                     <h3 class="pub-title">[Preprint] Citing Less Critically: LLMs Reshape the Rhetoric and Reach of Scientific Citation</h3>
                     <p class="pub-authors">Yixuan Liu*, <b>Lin Chen*</b>, Zhuoqi Liu, Jianglin Lu, Dakota Murray</p>
                     <p class="pub-venue">To appear in EMNLP'26 Main</p>
@@ -82,7 +90,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="LLM;AI Agent Behavioral Science">
                     <h3 class="pub-title">[Preprint] Do LLMs Change Their Minds Like Humans? Diagnosing Human–LLM Divergence in Single-Turn Persuasion Judgments</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Yitong Chen, Yong Li</p>
                     <p class="pub-venue">To appear in EMNLP'26 Findings</p>
@@ -95,7 +103,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="AI Agent Behavioral Science;LLM">
                     <h3 class="pub-title">[Preprint] AI agents reshape consensus formation in human groups</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Ziyi Liu, Xia Hu, Yong Li</p>
                     <p class="pub-venue">Under review</p>
@@ -108,7 +116,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="LLM;AI Agent Behavioral Science">
                     <h3 class="pub-title">[Preprint] SocialFiVis: A Visual Analytics Sandbox for LLM-Grounded Multi-Agent Simulation in Social Finance</h3>
                     <p class="pub-authors">Yi-Fan Cao, Qing Shi, Liangwei Wang, Leo Yu-Ho Lo, <b>Lin Chen</b>, Yuzi Han, Yang Wang, Kani Chen</p>
                     <p class="pub-venue">To appear in IEEE VIS'26</p>
@@ -121,7 +129,7 @@
                     </div>
                 </div>
                 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="LLM;Urban Science">
                     <h3 class="pub-title">[Preprint] Large language models create an uneven informational layer over cities</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Guangyuan Weng, Esteban Moro</p>
                     <p class="pub-venue">Arxiv</p>
@@ -134,7 +142,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="LLM;Science of Science">
                     <h3 class="pub-title">AgentExpt: Automating AI Experiment Design with LLM-based Resource Retrieval Agent</h3>
                     <p class="pub-authors">Yu Li, Lehui Li, <b>Lin Chen</b>, Qingmin Liao, Fengli Xu, Yong Li</p>
                     <p class="pub-venue">ICML, 2026</p>
@@ -147,7 +155,7 @@
                     </div>
                 </div>
                 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="AI Agent Behavioral Science;LLM">
                     <h3 class="pub-title">AI Agent Behavioral Science</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Yunke Zhang, Jie Feng, Haoye Chai, Honglin Zhang, Bingbing Fan, Yibo Ma, Shiyuan Zhang, Nian Li, Tianhui Liu, Nicholas Sukiennik, Keyu Zhao, Yu Li, Ziyi Liu, Fengli Xu, Yong Li</p>
                     <p class="pub-venue">Humanities and Social Sciences Communications, 2026</p>
@@ -160,7 +168,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">[Preprint] Urban mobility network centrality predicts social resilience</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Fengli Xu, Esteban Moro, Pan Hui, Yong Li, James Evans</p>
                     <p class="pub-venue">Under review in Nature Communications</p>
@@ -173,7 +181,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="LLM">
                     <h3 class="pub-title">Reinforcement Learning in the Era of Large Language Models: Challenges and Opportunities</h3>
                     <p class="pub-authors">Qianyue Hao, <b>Lin Chen</b>, Xiaoqian Qi, Yuan Yuan, Zefang Zong, Hongyi Chen, Keyu Zhao, Shengyuan Wang, Yunke Zhang, Jian Yuan, Yong Li</p>
                     <p class="pub-venue">ACM Computing Surveys (CSUR), 2026</p>
@@ -187,7 +195,7 @@
                 </div>
 
                 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science;LLM">
                     <h3 class="pub-title">Invisible Walls in Cities: Designing LLM Agent to Predict Urban Segregation Experience with Social Media Content</h3>
                     <p class="pub-authors">Bingbing Fan*, <b>Lin Chen*</b>, Songwei Li, Jian Yuan, Fengli Xu, Pan Hui, Yong Li</p>
                     <p class="pub-venue">The Web Conference (WWW), 2026</p>
@@ -200,7 +208,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">Using human mobility data to quantify experienced urban inequalities</h3>
                     <p class="pub-authors">Fengli Xu, Qi Wang, Esteban Moro, <b>Lin Chen</b>, Arianna Salazar Miranda, Marta C. Gonzalez, Michele Tizzoni, Chaoming Song, Carlo Ratti, Luis Bettencourt, Yong Li, James Evans</p>
                     <p class="pub-venue">Nature Human Behaviour, 2025</p>
@@ -214,7 +222,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="LLM">
                     <h3 class="pub-title">Large Language Model-driven Meta-structure Discovery in Heterogeneous Information Network</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Fengli Xu, Nian Li, Zhenyu Han, Meng Wang, Yong Li, Pan Hui</p>
                     <p class="pub-venue">KDD, 2024</p>
@@ -228,7 +236,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">VulnerabilityMap: An Open Framework for Mapping Vulnerability among Urban Disadvantaged Populations in the United States</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Yong Li, Pan Hui</p>
                     <p class="pub-venue">IJCAI, 2024</p>
@@ -242,7 +250,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">Counterfactual mobility network embedding reveals prevalent accessibility gaps in U.S. cities</h3>
                     <p class="pub-authors">Yunke Zhang, Fengli Xu, <b>Lin Chen</b>, Yuan Yuan, James Evans, Luis Bettencourt, Yong Li</p>
                     <p class="pub-venue">Humanities and Social Sciences Communications, 2024</p>
@@ -255,7 +263,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">How enlightened self-interest guided global vaccine sharing benefits all: a modeling study</h3>
                     <p class="pub-authors">Zhenyu Han, <b>Lin Chen</b>, Qianyue Hao, Qiwei He, Katherine Budeski, Depeng Jin, Fengli Xu, Kun Tang, Yong Li</p>
                     <p class="pub-venue">Journal of Global Health, 2023</p>
@@ -268,7 +276,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">Getting Back on Track: Understanding COVID-19 Impact on Urban Mobility and Segregation with Location Service Data</h3>
                     <p class="pub-authors"><b>Lin Chen</b>, Qianyue Hao, Fengli Xu, Yong Li, Pan Hui</p>
                     <p class="pub-venue">ICWSM, 2023</p>
@@ -281,7 +289,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">Strategic COVID-19 vaccine distribution can simultaneously elevate social utility and equity</h3>
                     <p class="pub-authors"><b>Lin Chen*</b>, Fengli Xu*, Zhenyu Han, Kun Tang, Pan Hui, James Evans, Yong Li</p>
                     <p class="pub-venue">Nature Human Behaviour, 2022</p>
@@ -295,7 +303,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">Hierarchical Multi-agent Model for Reinforced Medical Resource Allocation with Imperfect Information</h3>
                     <p class="pub-authors">Qianyue Hao, Fengli Xu, <b>Lin Chen</b>, Pan Hui, Yong Li</p>
                     <p class="pub-venue">ACM Transactions on Intelligent Systems and Technology (TIST), 2022</p>
@@ -308,7 +316,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">Hierarchical Reinforcement Learning for Scarce Medical Resource Allocation with Imperfect Information</h3>
                     <p class="pub-authors">Qianyue Hao, Fengli Xu, <b>Lin Chen</b>, Pan Hui, Yong Li</p>
                     <p class="pub-venue">KDD, 2021</p>
@@ -321,7 +329,7 @@
                     </div>
                 </div>
 
-                <div class="publication-item" data-keywords="">
+                <div class="publication-item" data-keywords="" data-field="Urban Science">
                     <h3 class="pub-title">Understanding the Urban Pandemic Spreading of COVID-19 with Real World Mobility Data</h3>
                     <p class="pub-authors">Qianyue Hao*, <b>Lin Chen*</b>, Fengli Xu, Yong Li</p>
                     <p class="pub-venue">KDD, 2020</p>

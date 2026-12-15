@@ -28,7 +28,7 @@ function filterPublications() {
         const matchesField = activeField === 'All' || fields.includes(activeField);
 
         if (matchesSearch && matchesField) {
-            pub.style.display = 'block';
+            pub.style.display = 'flex';
             visibleCount++;
         } else {
             pub.style.display = 'none';
